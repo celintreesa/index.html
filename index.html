@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Celin — Frontend Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #FAFAF9;
+    --bg-alt: #F2F1EE;
+    --ink: #14181C;
+    --ink-soft: #565D66;
+    --accent: #2F6F5E;
+    --accent-soft: #E7EFEC;
+    --border: #E2E4E0;
+    --mono: 'JetBrains Mono', monospace;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .wrap{
+    max-width:920px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---- nav ---- */
+  header{
+    position:sticky;
+    top:0;
+    background:rgba(250,250,249,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+    z-index:10;
+  }
+  nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:20px 0;
+  }
+  .logo{
+    font-family:var(--mono);
+    font-size:15px;
+    font-weight:500;
+    letter-spacing:-0.02em;
+  }
+  .logo span{ color:var(--accent); }
+  .nav-links{
+    display:flex;
+    gap:32px;
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+  .nav-links a:hover{ color:var(--accent); }
+
+  /* ---- hero ---- */
+  .hero{
+    padding:90px 0 70px;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    gap:56px;
+    align-items:center;
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--accent);
+    margin-bottom:18px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:7px; height:7px;
+    background:var(--accent);
+    border-radius:50%;
+    display:inline-block;
+  }
+  h1{
+    font-family:var(--display);
+    font-size:clamp(38px, 5vw, 54px);
+    font-weight:600;
+    line-height:1.08;
+    letter-spacing:-0.02em;
+    margin-bottom:22px;
+  }
+  .hero p{
+    color:var(--ink-soft);
+    font-size:17px;
+    max-width:44ch;
+    margin-bottom:32px;
+  }
+  .btn-row{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    font-family:var(--mono);
+    font-size:13px;
+    padding:12px 22px;
+    border-radius:6px;
+    border:1px solid var(--border);
+    transition:all .18s ease;
+  }
+  .btn-primary{
+    background:var(--ink);
+    color:var(--bg);
+    border-color:var(--ink);
+  }
+  .btn-primary:hover{ background:var(--accent); border-color:var(--accent); }
+  .btn-secondary:hover{ border-color:var(--accent); color:var(--accent); }
+
+  /* ---- browser mockup (signature element) ---- */
+  .browser{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 20px 40px -20px rgba(20,24,28,0.15);
+  }
+  .browser-bar{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:12px 14px;
+    background:var(--bg-alt);
+    border-bottom:1px solid var(--border);
+  }
+  .dot{ width:9px; height:9px; border-radius:50%; }
+  .dot:nth-child(1){ background:#E5635B; }
+  .dot:nth-child(2){ background:#E6B450; }
+  .dot:nth-child(3){ background:#5FB57A; }
+  .browser-url{
+    margin-left:10px;
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--ink-soft);
+    background:var(--bg);
+    padding:3px 10px;
+    border-radius:4px;
+    border:1px solid var(--border);
+  }
+  .browser-body{
+    padding:24px 22px;
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--ink-soft);
+    min-height:190px;
+  }
+  .code-line{ display:block; margin-bottom:6px; }
+  .code-comment{ color:#8A8F98; }
+  .code-key{ color:#B565A7; }
+  .code-str{ color:var(--accent); }
+  .cursor{
+    display:inline-block;
+    width:7px; height:15px;
+    background:var(--accent);
+    vertical-align:middle;
+    animation:blink 1s step-end infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  /* ---- section shell ---- */
+  section{ padding:64px 0; border-top:1px solid var(--border); }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:36px;
+  }
+  .section-num{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--accent);
+  }
+  h2{
+    font-family:var(--display);
+    font-size:26px;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+
+  /* ---- about ---- */
+  .about-text{
+    color:var(--ink-soft);
+    font-size:16px;
+    max-width:62ch;
+  }
+  .about-text strong{ color:var(--ink); font-weight:600; }
+  .meta-row{
+    display:flex;
+    gap:40px;
+    margin-top:28px;
+    flex-wrap:wrap;
+  }
+  .meta-item .label{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    margin-bottom:4px;
+  }
+  .meta-item .value{ font-size:15px; font-weight:500; }
+
+  /* ---- skills ---- */
+  .skills-grid{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .skill-pill{
+    font-family:var(--mono);
+    font-size:13px;
+    padding:9px 16px;
+    background:var(--accent-soft);
+    color:var(--accent);
+    border-radius:6px;
+    border:1px solid transparent;
+  }
+
+  /* ---- projects ---- */
+  .projects{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+  }
+  .project{
+    display:grid;
+    grid-template-columns:80px 1fr;
+    gap:24px;
+    padding:26px 0;
+    border-top:1px solid var(--border);
+  }
+  .project:first-child{ border-top:none; padding-top:0; }
+  .project-idx{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--ink-soft);
+    padding-top:4px;
+  }
+  .project-title{
+    font-family:var(--display);
+    font-size:20px;
+    font-weight:600;
+    margin-bottom:8px;
+  }
+  .project-desc{
+    color:var(--ink-soft);
+    font-size:15px;
+    max-width:56ch;
+    margin-bottom:14px;
+  }
+  .project-tags{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:12px;
+  }
+  .tag{
+    font-family:var(--mono);
+    font-size:11.5px;
+    color:var(--ink-soft);
+    border:1px solid var(--border);
+    padding:4px 10px;
+    border-radius:5px;
+  }
+  .project-links{ display:flex; gap:18px; }
+  .project-links a{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--accent);
+    border-bottom:1px solid transparent;
+  }
+  .project-links a:hover{ border-color:var(--accent); }
+
+  /* ---- contact / footer ---- */
+  footer{
+    padding:70px 0 50px;
+    border-top:1px solid var(--border);
+  }
+  .footer-inner{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:24px;
+  }
+  footer h2{ margin-bottom:10px; }
+  footer p{ color:var(--ink-soft); max-width:40ch; margin-bottom:0; }
+  .contact-links{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    text-align:right;
+    font-family:var(--mono);
+    font-size:14px;
+  }
+  .contact-links a:hover{ color:var(--accent); }
+  .fine-print{
+    margin-top:50px;
+    padding-top:24px;
+    border-top:1px solid var(--border);
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--ink-soft);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  /* placeholder note styling (visible on page so Celin knows what to replace) */
+  .todo{
+    color:#B5563F;
+  }
+
+  @media (max-width: 760px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .browser{ order:-1; }
+    .project{ grid-template-columns:1fr; }
+    .project-idx{ padding-top:0; }
+    .footer-inner{ flex-direction:column; align-items:flex-start; }
+    .contact-links{ text-align:left; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="logo">celin<span>.dev</span></div>
+      <div class="nav-links">
+        <a href="#about">about</a>
+        <a href="#skills">skills</a>
+        <a href="#work">work</a>
+        <a href="#experience">experience</a>
+        <a href="#contact">contact</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="border-top:none;">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">available for opportunities</div>
+      <h1>Celin Treesa Joseph — building clean, usable interfaces.</h1>
+      <p>Frontend developer with hands-on experience in Next.js and React, and a data-driven mindset from analyst internship work. I build responsive, component-based UIs with clean, structured code.</p>
+      <div class="btn-row">
+        <a href="#work" class="btn btn-primary">View work</a>
+        <a href="#contact" class="btn btn-secondary">Get in touch</a>
+      </div>
+    </div>
+    <div class="browser">
+      <div class="browser-bar">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="browser-url">celin.dev</span>
+      </div>
+      <div class="browser-body">
+        <span class="code-line code-comment">// about-me.js</span>
+        <span class="code-line"><span class="code-key">const</span> developer = {</span>
+        <span class="code-line" style="padding-left:18px;">name: <span class="code-str">"Celin Treesa Joseph"</span>,</span>
+        <span class="code-line" style="padding-left:18px;">role: <span class="code-str">"Frontend Developer"</span>,</span>
+        <span class="code-line" style="padding-left:18px;">stack: <span class="code-str">"Next.js, React, JavaScript"</span>,</span>
+        <span class="code-line" style="padding-left:18px;">based: <span class="code-str">"Thrissur, Kerala"</span>,</span>
+        <span class="code-line" style="padding-left:18px;">status: <span class="code-str">"open to work"</span><span class="cursor"></span></span>
+        <span class="code-line">};</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2>About</h2>
+    </div>
+    <p class="about-text">
+      I'm a <strong>B.Tech Computer Science</strong> graduate (2026) from
+      <strong>APJ Abdul Kalam Technological University</strong>, with hands-on frontend
+      development experience in <strong>Next.js and React</strong>, combined with an
+      analytical foundation from data analyst internship work. I'm comfortable building
+      responsive, component-based UIs with state management and form validation, and I
+      bring a data-driven mindset to SEO, analytics, and site growth. Quick learner,
+      process-driven, and focused on shipping clean, structured code.
+    </p>
+    <div class="meta-row">
+      <div class="meta-item">
+        <div class="label">Degree</div>
+        <div class="value">B.Tech, Computer Science</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">University</div>
+        <div class="value">APJ Abdul Kalam Technological University</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">CGPA</div>
+        <div class="value">7.1</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Location</div>
+        <div class="value">Thrissur, Kerala</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2>Skills</h2>
+    </div>
+    <div class="skills-grid">
+      <span class="skill-pill">Next.js (App Router)</span>
+      <span class="skill-pill">React</span>
+      <span class="skill-pill">JavaScript</span>
+      <span class="skill-pill">HTML &amp; CSS</span>
+      <span class="skill-pill">Responsive UI Design</span>
+      <span class="skill-pill">Component Architecture</span>
+      <span class="skill-pill">State Management</span>
+      <span class="skill-pill">Form Handling &amp; Validation</span>
+      <span class="skill-pill">TypeScript (basic)</span>
+      <span class="skill-pill">Git &amp; GitHub</span>
+      <span class="skill-pill">REST / API Data Fetching</span>
+      <span class="skill-pill">Python (Pandas, NumPy)</span>
+      <span class="skill-pill">SQL / Power BI</span>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2>Selected work</h2>
+    </div>
+    <div class="projects">
+
+      <div class="project">
+        <div class="project-idx">01</div>
+        <div>
+          <div class="project-title">Fieldnote — E-Commerce Storefront</div>
+          <p class="project-desc">A fully responsive stationery e-commerce storefront built from scratch with a component-based architecture centered on a single reusable store component. Includes category filtering, live search, and dynamic cart state management with a slide-out cart drawer, quantity adjustment, and running subtotal — plus a simulated data-fetching layer and a multi-field checkout form with inline validation. All styling hand-written, no CSS framework.</p>
+          <div class="project-tags">
+            <span class="tag">Next.js (App Router)</span>
+            <span class="tag">React</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">HTML/CSS</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/celintreesa" class="todo">GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-idx">02</div>
+        <div>
+          <div class="project-title">Mutual Fund Performance Analysis</div>
+          <p class="project-desc">An end-to-end data pipeline processing 32,778 investment transactions (4B+ in activity) across four structured datasets, paired with a 4-page interactive Power BI dashboard with slicers for state, age group, transaction type, and year range. Data cleaning and transformation automated with Python/Pandas — handling missing values, removing duplicates via composite keys, and engineering date/category features.</p>
+          <div class="project-tags">
+            <span class="tag">Python</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">SQL</span>
+            <span class="tag">Power BI</span>
+            <span class="tag">Scikit-learn</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/celintreesa/bluestock-mutual-fund-project">GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2>Experience</h2>
+    </div>
+    <div class="projects">
+
+      <div class="project">
+        <div class="project-idx">01</div>
+        <div>
+          <div class="project-title">Data Analyst Intern — Bluestock Fintech</div>
+          <p class="project-desc">Processed and analyzed real-world financial datasets, applying Excel and Python to clean, transform, and validate data for reporting. Built Power BI dashboards to visualize fund performance and trends, and developed an end-to-end Python ETL pipeline handling 32,778 transactions across structured datasets, automating data quality checks and feature engineering.</p>
+          <div class="project-tags">
+            <span class="tag">Remote</span>
+            <span class="tag">Python</span>
+            <span class="tag">Excel</span>
+            <span class="tag">Power BI</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-idx">02</div>
+        <div>
+          <div class="project-title">Image Annotation — Harvested Robotics</div>
+          <p class="project-desc">Annotated and classified structured agricultural image datasets with high accuracy, maintaining data quality standards across large batches and flagging inconsistencies to ensure output integrity.</p>
+          <div class="project-tags">
+            <span class="tag">Data Labeling</span>
+            <span class="tag">Computer Vision</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <h2>Let's work together</h2>
+        <p>Open to frontend developer roles and freelance projects. Reach out — I usually reply within a day.</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:celintreesa700@gmail.com">celintreesa700@gmail.com</a>
+        <a href="tel:+918304071292">+91 8304071292</a>
+        <a href="https://github.com/celintreesa" class="todo">github.com/celintreesa</a>
+        <a href="#" class="todo">linkedin.com/in/celintreesa</a>
+      </div>
+    </div>
+    <div class="fine-print">
+      <span>© 2026 Celin. Built with care.</span>
+      <span>Back to top ↑</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
